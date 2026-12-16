@@ -1,0 +1,21 @@
+# Add project specific R8 rules here.
+# AGP will combine all keep rule files in src/main/keepRules to pass to R8
+#
+# For more details, see
+#   https://d.android.com/r/tools/r8/keep-rules
+
+-keep class com.mchsofts.cultivo.Question { *; }
+-keep class com.mchsofts.cultivo.GameManager$Round { *; }
+-keep class com.mchsofts.cultivo.AppConfig { *; }
+-keep class com.mchsofts.cultivo.AppCredits { *; }
+-keep class com.badlogic.gdx.utils.GdxNativesLoader { *; }
+-keepclasseswithmembernames class * { native <methods>; }
+
+# Keep AndroidX Startup, WorkManager, and Room (loaded by reflection by AdMob SDK)
+-keep class androidx.startup.** { *; }
+-keep class * implements androidx.startup.Initializer { *; }
+-keep class androidx.work.** { *; }
+-keep class * extends androidx.work.ListenableWorker { *; }
+-keep class androidx.room.** { *; }
+-keep class * extends androidx.room.RoomDatabase { *; }
+-keep class androidx.sqlite.** { *; }
